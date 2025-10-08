@@ -1,27 +1,8 @@
 <?php
 // Подключаем стили родительской темы
 function shopwell_child_enqueue_styles() {
-    // Родительская тема
-    wp_enqueue_style(
-        'shopwell-parent-style',
-        get_template_directory_uri() . '/style.css'
-    );
-
-    // Дочерняя тема
-    wp_enqueue_style(
-        'shopwell-child-style',
-        get_stylesheet_directory_uri() . '/style.css',
-        ['shopwell-parent-style'], // загружается после родительской
-        wp_get_theme()->get('Version')
-    );
-
-    // (Необязательно) отдельный файл woocommerce.css, если хочешь
-    wp_enqueue_style(
-        'shopwell-child-woocommerce',
-        get_stylesheet_directory_uri() . '/woocommerce.css',
-        ['shopwell-child-style'], // после всех остальных
-        wp_get_theme()->get('Version')
-    );
+    wp_enqueue_style( 'shopwell-parent-style', get_stylesheet_directory_uri() . '/style.css' );
+    wp_enqueue_style( 'shopwell-child-style', get_stylesheet_directory_uri() . '/woocommerce.css', [ 'shopwell-parent-style' ], wp_get_theme()->get('Version')  );
 }
 add_action( 'wp_enqueue_scripts', 'shopwell_child_enqueue_styles', 20 );
 

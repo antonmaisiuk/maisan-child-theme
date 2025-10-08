@@ -51,27 +51,27 @@ Version: 1.0
 }
 
 .header-logo {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
 }
 .header-logo:not(.no-logo) .site-title {
-    font-size: 32px;
-    margin: 0;
-    clip: auto;
-    clip-path: none;
-    height: auto;
+    font-size: 32px !important;
+    margin: 0 !important;
+    clip: auto !important;
+    clip-path: none !important;
+    height: auto !important;
     /*margin: -1px;*/
-    overflow: clip;
+    overflow: clip !important;
     /*padding: 0;*/
     position: relative !important;
-    width: auto;
+    width: auto !important;
     /*word-wrap: normal !important;*/
 }
 .header-logo:not(.no-logo) .site-title a {
-    display: block;
+    display: block !important;
 }
 
 .custom-logo-link, .site-header__mobile .header-logo > a img, .site-header__mobile .header-logo > a svg {
-    width: 64px;
+    width: 64px !important;
 }

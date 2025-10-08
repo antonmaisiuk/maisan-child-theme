@@ -117,7 +117,7 @@ ul.products li.product .meta-wrapper .meta-attr {
 
 /* Стили для отображения кнопки вызова фильтра и сортировки */
 .mobile-catalog-toolbar {
-    flex-direction: column;
+    flex-direction: column !important;
 }
 button.mobile-catalog-toolbar__filter-button,
 .mobile-catalog-toolbar__filter-button {
@@ -126,8 +126,8 @@ button.mobile-catalog-toolbar__filter-button,
 @media (max-width: 480px) {
     .mobile-catalog-toolbar > button {
         width: auto !important;
-        padding: 0 10px;
-        min-width: auto;
+        padding: 0 10px !important;
+        min-width: auto !important;
     }
     .mobile-catalog-toolbar__sort-button {
         padding: 0 !important;
