@@ -21,17 +21,20 @@ ul.products li.product .meta-wrapper .meta-sku {
     color: #7d828a;
 }
 
-
 @media (max-width: 767px) {
+    .page-header--minimal .page-header__title {
+        font-size: 2.125rem !important;
+    }
+
     .catalog-view-list ul.products:not(.swiper-wrapper) li.product .product-summary .meta-wrapper,
     .catalog-view-list ul.products:not(.swiper-wrapper) li.product .product-summary .product-variation-items {
         display: flex !important;
         flex-direction: column;
         align-items: flex-start;
     }
-	
+
 	.single-product div.product .woocommerce-tabs .woocommerce-Tabs-panel .shopwell-dropdown__content {
-		display: block !important; 
+		display: block !important;
     }
 }
 
@@ -46,7 +49,7 @@ ul.products li.product .meta-wrapper .meta-sku {
     float: none;
     width: 100%;
     line-height: 44px;
-	
+
 	color: var(--shopwell-color__heading);
     background-color: var(--shopwell-color__primary--light);
     border: 1px solid;
@@ -112,3 +115,21 @@ ul.products li.product .meta-wrapper .meta-attr {
     align-items: flex-start !important;
 }
 
+/* Стили для отображения кнопки вызова фильтра и сортировки */
+.mobile-catalog-toolbar {
+    flex-direction: column;
+}
+button.mobile-catalog-toolbar__filter-button,
+.mobile-catalog-toolbar__filter-button {
+    margin-right: 0 !important;
+}
+@media (max-width: 480px) {
+    .mobile-catalog-toolbar > button {
+        width: auto !important;
+        padding: 0 10px;
+        min-width: auto;
+    }
+    .mobile-catalog-toolbar__sort-button {
+        padding: 0 !important;
+    }
+}
