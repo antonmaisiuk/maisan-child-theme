@@ -6,6 +6,22 @@ function shopwell_child_enqueue_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'shopwell_child_enqueue_styles' );
 
+// Надписываем класс отвечающий за заголовок страниц
+add_action( 'after_setup_theme', 'shopwell_child_page_header', 20 );
+function shopwell_child_page_header() {
+    $custom_file = get_stylesheet_directory() . '/inc/page_header.php';
+
+    if ( file_exists( $custom_file ) ) {
+        require_once $custom_file;
+
+        if ( class_exists( '\Shopwell\Product_Header_Child' ) ) {
+            $custom_card = new \Shopwell\Product_Header_Child();
+            $custom_card->actions(); // если ты оставил этот метод
+        }
+    } else {
+        error_log( 'Не найден файл Product_Header_Child.php в дочерней теме.' );
+    }
+}
 
 // Надписываем класс отвечающий за внешний вид карточки товара на листинге
 add_action( 'after_setup_theme', 'shopwell_child_product_card', 20 );
@@ -48,33 +64,33 @@ function custom_phone_button_after_cart() {
     echo '<a href="tel:+375336258822" class="single_contact_button button alt" >Позвонить +375 (33) 625 88 22</a>';
 }
 
-// add_filter( 'woocommerce_page_title', 'custom_category_title_with_parents' );
-add_filter( 'get_the_archive_title', 'custom_category_title_with_parents' );
-function custom_category_title_with_parents( $title ) {
-	if ( is_product_category() ) {
-		$term = get_queried_object();
-
-		if ( is_a( $term, 'WP_Term' ) ) {
-			$ancestors = get_ancestors( $term->term_id, 'product_cat' );
-
-			// Сортируем от родителя к потомку
-			$ancestors = array_reverse( $ancestors );
-
-			$parts = [];
-			foreach ( $ancestors as $ancestor_id ) {
-				$ancestor = get_term( $ancestor_id, 'product_cat' );
-				if ( ! is_wp_error( $ancestor ) ) {
-					$parts[] = $ancestor->name;
-				}
-			}
-
-			$parts[] = $term->name;
-			return 'Запчасти ' . implode( ' ', $parts );
-		}
-	}
-
-	return $title;
-}
+//// add_filter( 'woocommerce_page_title', 'custom_category_title_with_parents' );
+//add_filter( 'get_the_archive_title', 'custom_category_title_with_parents' );
+//function custom_category_title_with_parents( $title ) {
+//	if ( is_product_category() ) {
+//		$term = get_queried_object();
+//
+//		if ( is_a( $term, 'WP_Term' ) ) {
+//			$ancestors = get_ancestors( $term->term_id, 'product_cat' );
+//
+//			// Сортируем от родителя к потомку
+//			$ancestors = array_reverse( $ancestors );
+//
+//			$parts = [];
+//			foreach ( $ancestors as $ancestor_id ) {
+//				$ancestor = get_term( $ancestor_id, 'product_cat' );
+//				if ( ! is_wp_error( $ancestor ) ) {
+//					$parts[] = $ancestor->name;
+//				}
+//			}
+//
+//			$parts[] = $term->name;
+//			return 'Запчасти ' . implode( ' ', $parts );
+//		}
+//	}
+//
+//	return $title;
+//}
 
 // Создание шорткода для вывода сетки категорий на главной странице
 function cars_logo_grid_shortcode() {
