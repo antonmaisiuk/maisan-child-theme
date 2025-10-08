@@ -183,6 +183,26 @@ class Page_Header {
 
         if ( is_shop() ) {
             $title = '<h1 class="page-header__title">Поиск новых и б/у запчастей с разбора в Барановичах</h1>';
+        } elseif ( is_product_category() ) {
+            $term = get_queried_object();
+
+            if ( is_a( $term, 'WP_Term' ) ) {
+                $ancestors = get_ancestors( $term->term_id, 'product_cat' );
+
+                // Сортируем от родителя к потомку
+                $ancestors = array_reverse( $ancestors );
+
+                $parts = [];
+                foreach ( $ancestors as $ancestor_id ) {
+                    $ancestor = get_term( $ancestor_id, 'product_cat' );
+                    if ( ! is_wp_error( $ancestor ) ) {
+                        $parts[] = $ancestor->name;
+                    }
+                }
+
+                $parts[] = $term->name;
+                $title = '<h1 class="page-header__title">Запчасти ' . implode( ' ', $parts ) . '</h1>';
+            }
         } else {
             $title = '<h1 class="page-header__title">' . get_the_archive_title() . '</h1>';
         }
