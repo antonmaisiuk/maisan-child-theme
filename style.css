@@ -70,6 +70,7 @@ Version: 1.0
 }
 .header-logo:not(.no-logo) .site-title a {
     display: block !important;
+    transition: none !important;
 }
 
 .custom-logo-link, .site-header__mobile .header-logo > a img, .site-header__mobile .header-logo > a svg {
