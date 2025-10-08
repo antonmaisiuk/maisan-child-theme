@@ -1,10 +1,38 @@
 <?php
 // Подключаем стили родительской темы
 function shopwell_child_enqueue_styles() {
-    wp_enqueue_style( 'shopwell-parent-style', get_stylesheet_directory_uri() . '/style.css' );
-    wp_enqueue_style( 'shopwell-child-style', get_stylesheet_directory_uri() . '/woocommerce.css', [ 'shopwell-parent-style' ], wp_get_theme()->get('Version')  );
+    // Родительская тема
+    wp_enqueue_style(
+        'shopwell-parent-style',
+        get_template_directory_uri() . '/style.css'
+    );
+
+    // Дочерняя тема
+    wp_enqueue_style(
+        'shopwell-child-style',
+        get_stylesheet_directory_uri() . '/style.css',
+        ['shopwell-parent-style'], // загружается после родительской
+        wp_get_theme()->get('Version')
+    );
+
+    // (Необязательно) отдельный файл woocommerce.css, если хочешь
+    wp_enqueue_style(
+        'shopwell-child-woocommerce',
+        get_stylesheet_directory_uri() . '/woocommerce.css',
+        ['shopwell-child-style'], // после всех остальных
+        wp_get_theme()->get('Version')
+    );
 }
-add_action( 'wp_enqueue_scripts', 'shopwell_child_enqueue_styles' );
+add_action( 'wp_enqueue_scripts', 'shopwell_child_enqueue_styles', 20 );
+
+add_filter( 'upload_mimes', 'conditionally_allow_svg' );
+function conditionally_allow_svg( $mimes ) {
+    // Разрешаем SVG только администраторам
+    if ( current_user_can( 'administrator' ) ) {
+        $mimes['svg'] = 'image/svg+xml';
+    }
+    return $mimes;
+}
 
 // Надписываем класс отвечающий за заголовок страниц
 add_action( 'after_setup_theme', 'shopwell_child_page_header', 20 );
@@ -59,7 +87,6 @@ function shopwell_child_single_product() {
 
 // Добавить кнопку с телефоном рядом с "Добавить в корзину"
 add_action( 'woocommerce_after_add_to_cart_button', 'custom_phone_button_after_cart' );
-
 function custom_phone_button_after_cart() {
     echo '<a href="tel:+375336258822" class="single_contact_button button alt" >Позвонить +375 (33) 625 88 22</a>';
 }
