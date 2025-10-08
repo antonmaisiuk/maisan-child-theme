@@ -1,0 +1,64 @@
+/* Стили фильтра */
+/* #parent_cat_chosen, 
+#child_cat_chosen, 
+#zapchast_chosen {
+    width: 100%;
+    max-width: 300px;
+    padding: 5px 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    font-size: 14px;
+} */
+
+/* .zapchast_filter_selection,
+.filter_item_selection,
+.filter_item_selection {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    align-items: center;
+
+    padding: 10px 9px;
+    border-radius: 6px;
+    font-size: 16px;
+} */
+
+#search_query, #sku_query {
+    height: 52px;
+    border-radius: 3px;
+}
+
+/* Стили для списка значений */
+/* .select2-results__options{
+    font-size: 16px;
+} */
+
+/* .filter_item_selection .select2-selection__clear {
+    padding: 5px;
+    margin-right: 10px;
+    box-shadow: none;
+    color: #fff;
+    background-color: var(--ast-global-color-1);
+}  */
+
+/* 
+#parent_cat:disabled,
+#child_cat:disabled,
+#zapchast:disabled {
+    background-color: #e9e9e9;
+    cursor: not-allowed;
+} */
+
+button[type="submit"],
+button[type="reset"] {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+}
