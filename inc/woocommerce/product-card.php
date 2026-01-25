@@ -82,16 +82,20 @@ class Product_Card {
         add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'product_summary_open' ), 5 );
         add_action( 'woocommerce_after_shop_loop_item', array( $this, 'product_summary_close' ), 1 );
 
-        // Add taxonomy
-        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'meta_wrapper_open' ), 55 );
-        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'product_sku' ), 56 );
-        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'product_taxonomy' ), 57 );
-        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'product_attributes' ), 58 );
-        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'meta_wrapper_close' ), 59 );
-
         // Change the product title.
         remove_action( 'woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title' );
         add_action( 'woocommerce_shop_loop_item_title', array( $this, 'product_card_title' ) );
+
+        // Add taxonomy
+        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'meta_wrapper_open' ), 55 );
+        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'product_sku' ), 57 );
+        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'product_attributes' ), 58 );
+        if ( Helper::is_catalog() && Helper::get_option( 'catalog_product_description' ) ) {
+//            add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'short_description' ), 58 );
+        }
+
+//        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'product_taxonomy' ), 57 );
+        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'meta_wrapper_close' ), 59 );
 
         remove_action( 'woocommerce_after_shop_loop_item_title', 'woocommerce_template_loop_rating', 5 );
 
@@ -100,10 +104,6 @@ class Product_Card {
         }
 
         add_filter( 'woocommerce_product_add_to_cart_text', array( $this, 'custom_cart_button_text' ) );
-
-        if ( Helper::is_catalog() && Helper::get_option( 'catalog_product_description' ) ) {
-//             add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'short_description' ) );
-        }
 
         // Remove vendor in product loop
         add_filter( 'wcfmmp_is_allow_archive_product_sold_by', '__return_false' );
@@ -838,7 +838,7 @@ class Product_Card {
             $attributes = $product->get_attributes();
 
             // Список нужных атрибутов (в нижнем регистре, slug-имена)
-            $allowed_attributes = array( 'объём', 'топливо', 'кузов' );
+            $allowed_attributes = array( 'марка', 'модель', 'номер запчасти', 'объём', 'топливо', 'кузов' );
 
             foreach ( $attributes as $attribute ) {
                 $name = wc_attribute_label( $attribute->get_name() );
@@ -1014,19 +1014,28 @@ class Product_Card {
      */
     public function short_description() {
         global $product;
-        $content = $product->get_short_description();
-        if ( empty( $content ) ) {
+
+        $desc = $product->get_description();
+
+        if ( ! $desc ) {
             return;
         }
-        if ( has_shortcode( $content, 'shopwell_more' ) ) {
-            echo '<div class="short-description">';
-            echo wp_kses_post( do_shortcode( $content ) );
-            echo '</div>';
-        } else {
-            echo '<div class="short-description short-description--clamp">';
-            echo wp_kses_post( $content );
-            echo '</div>';
-        }
+
+        $desc = wp_strip_all_tags( $desc );
+        $desc = mb_substr( $desc, 0, 100 );
+
+        printf(
+            '<div class="meta meta-desc">%s <span>%s</span></div>',
+            esc_html__( 'Описание:', 'shopwell' ),
+            esc_html( $desc ),
+        );
+//        echo esc_html__( 'Description:', 'shopwell' ) . '<div class="meta product-desc">' . esc_html( $desc ) . '</div>';
+    }
+
+    public function product_updated_date() {
+        $date = get_the_modified_date( 'd.m', get_the_ID() );
+
+        echo '<div class="meta product-date">' . esc_html( $date ) . '</div>';
     }
 
     public function product_add_to_cart_link( $html, $product, $args ) {
