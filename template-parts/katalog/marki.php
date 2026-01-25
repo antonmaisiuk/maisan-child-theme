@@ -18,7 +18,7 @@ if (empty($brands) || is_wp_error($brands)) {
 
     if ($brand && !$model) {
         $term = get_term_by('slug', $brand, 'pa_marka');
-        echo get_field('brand_h1', $term) ?: $term->name;
+        echo /*get_field('brand_h1', $term) ?:*/ $term->name;
     } elseif ($brand && $model) {
         $brand_term = get_term_by('slug', $brand, 'pa_marka');
         $model_term = get_term_by('slug', $model, 'pa_model');
@@ -28,7 +28,7 @@ if (empty($brands) || is_wp_error($brands)) {
             $title = $brand_term->name . ' ' . $model_term->name;
         }
 
-        echo get_field('model_h1', $model_term) ?: $title;
+        echo /*get_field('model_h1', $model_term) ?:*/ $title;
     } else {
         echo "Каталог запчастей по марке/модели";
     }

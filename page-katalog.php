@@ -8,7 +8,7 @@
         <?php
         // Получаем ID страницы для проверки поля show_sidebar
         $page_id = get_page_by_path('katalog')->ID;
-        $show_sidebar = get_field('show_sidebar', $page_id);
+        $show_sidebar = true
         ?>
 
         <div class="katalog-layout <?php echo $show_sidebar ? 'has-sidebar' : ''; ?>">
