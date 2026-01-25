@@ -15,6 +15,75 @@ function conditionally_allow_svg( $mimes ) {
     return $mimes;
 }
 
+
+// Замена хлебных крошек на кастомные, с ссылками на каталог
+add_filter('wpseo_breadcrumb_links', 'product_breadcrumbs_from_attributes', 20, 1);
+function product_breadcrumbs_from_attributes($links) {
+    if (!is_product()) {
+        return $links;
+    }
+
+    global $product;
+    if (!$product) {
+        return $links;
+    }
+
+    // Получаем атрибуты
+    $marka = $product->get_attribute('pa_marka');
+    $model = $product->get_attribute('pa_model');
+    $gen   = $product->get_attribute('pa_gen');
+    $zapchast   = $product->get_attribute('pa_zapchast');
+
+    // Начало хлебных крошек
+    $new_links = [];
+
+//    $new_links[] = [
+//        'url'  => home_url('/'),
+//        'text' => 'Главная',
+//    ];
+
+    $new_links[] = [
+        'url'  => home_url('/zapchasti'),
+        'text' => 'Запчасти',
+    ];
+
+    // Марка
+    if ($marka) {
+        $slug = sanitize_title($marka);
+        $new_links[] = [
+            'url'  => home_url('/katalog/marki/' . $slug),
+            'text' => $marka,
+        ];
+    }
+
+    // Модель
+    if ($model) {
+        $slug = sanitize_title($model);
+        $new_links[] = [
+            'url'  => home_url('/katalog/modeli/' . sanitize_title($marka) . '-' . $slug),
+            'text' => $model,
+        ];
+    }
+
+//    // Поколение
+//    if ($gen) {
+//        $slug = sanitize_title($gen);
+//        $new_links[] = [
+//            'url'  => home_url('/zapchasti/marka-' . sanitize_title($marka) . '/model-' . sanitize_title($model) . '/gen-' . $slug),
+//            'text' => $gen,
+//        ];
+//    }
+
+    // Текущий товар
+    $new_links[] = [
+        'url'  => home_url('/zapchasti/marka-' . sanitize_title($marka) . '/model-' . sanitize_title($model) . '/zapchast-' . $zapchast),
+        'text' => get_the_title(),
+    ];
+
+    return $new_links;
+}
+
+
 // Надписываем класс отвечающий за заголовок страниц
 add_action( 'after_setup_theme', 'shopwell_child_page_header', 20 );
 function shopwell_child_page_header() {
@@ -72,64 +141,36 @@ function custom_phone_button_after_cart() {
     echo '<a href="tel:+375336258822" class="single_contact_button button alt" >Позвонить +375 (33) 625 88 22</a>';
 }
 
-//// add_filter( 'woocommerce_page_title', 'custom_category_title_with_parents' );
-//add_filter( 'get_the_archive_title', 'custom_category_title_with_parents' );
-//function custom_category_title_with_parents( $title ) {
-//	if ( is_product_category() ) {
-//		$term = get_queried_object();
-//
-//		if ( is_a( $term, 'WP_Term' ) ) {
-//			$ancestors = get_ancestors( $term->term_id, 'product_cat' );
-//
-//			// Сортируем от родителя к потомку
-//			$ancestors = array_reverse( $ancestors );
-//
-//			$parts = [];
-//			foreach ( $ancestors as $ancestor_id ) {
-//				$ancestor = get_term( $ancestor_id, 'product_cat' );
-//				if ( ! is_wp_error( $ancestor ) ) {
-//					$parts[] = $ancestor->name;
-//				}
-//			}
-//
-//			$parts[] = $term->name;
-//			return 'Запчасти ' . implode( ' ', $parts );
-//		}
-//	}
-//
-//	return $title;
-//}
-
 // Создание шорткода для вывода сетки категорий на главной странице
-function cars_logo_grid_shortcode() {
-    $categories = get_categories([
-        'taxonomy'   => 'product_cat',
-        'hide_empty' => true,
-        'parent'     => 0, // Показываем только родительские категории
-        'exclude'    => [15] // Исключаем категории с ID 10 и 15
-    ]);
+// function cars_logo_grid_shortcode() {
+//     $categories = get_categories([
+//         'taxonomy'   => 'product_cat',
+//         'hide_empty' => true,
+//         'parent'     => 0, // Показываем только родительские категории
+//         'exclude'    => [15] // Исключаем категории с ID 10 и 15
+//     ]);
 
-    if (empty($categories)) return ''; // Если нет категорий, ничего не выводим
+//     if (empty($categories)) return ''; // Если нет категорий, ничего не выводим
 
-    $output = '<div class="cars-logo-content" id="auto">';
+//     $output = '<div class="cars-logo-content" id="auto">';
 
-    foreach ($categories as $category) {
-        $thumbnail_id = get_term_meta($category->term_id, 'thumbnail_id', true);
-        $image_url = wp_get_attachment_url($thumbnail_id) ?: 'https://maisan.by/wp-content/uploads/woocommerce-placeholder.png';
-        $category_link = get_term_link($category);
+//     foreach ($categories as $category) {
+//         $thumbnail_id = get_term_meta($category->term_id, 'thumbnail_id', true);
+//         $image_url = wp_get_attachment_url($thumbnail_id) ?: 'https://maisan.by/wp-content/uploads/woocommerce-placeholder.png';
+//         $category_link = get_term_link($category);
 
-        $output .= '<div class="cars-logo">';
-        $output .= '<a href="' . esc_url($category_link) . '">';
-        $output .= '<img src="' . esc_url($image_url) . '" alt="' . esc_attr($category->name) . '" title="' . esc_attr($category->name) . '">';
-        $output .= '<span>' . esc_html($category->name) . '</span>';
-        $output .= '</a>';
-        $output .= '</div>';
-    }
+//         $output .= '<div class="cars-logo">';
+//         $output .= '<a href="' . esc_url($category_link) . '">';
+//         $output .= '<img src="' . esc_url($image_url) . '" alt="' . esc_attr($category->name) . '" title="' . esc_attr($category->name) . '">';
+//         $output .= '<span>' . esc_html($category->name) . '</span>';
+//         $output .= '</a>';
+//         $output .= '</div>';
+//     }
 
-    $output .= '</div>';
-    return $output;
-}
-add_shortcode('cars_logo_grid', 'cars_logo_grid_shortcode');
+//     $output .= '</div>';
+//     return $output;
+// }
+// add_shortcode('cars_logo_grid', 'cars_logo_grid_shortcode');
 
 // Изменение логики подбора похожих товаров
 add_filter( 'woocommerce_related_products', 'custom_related_products_fallback', 10, 3 );
@@ -185,4 +226,3 @@ function custom_related_query( $product_id, $args, $tax_query ) {
 
     return wp_list_pluck( $query->posts, 'ID' );
 }
-
