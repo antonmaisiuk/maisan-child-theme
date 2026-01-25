@@ -57,7 +57,7 @@ usort($zapchasti, function($a, $b) {
         <?php foreach ($zapchasti as $term): ?>
 
             <a class="katalog-card"
-               href="/zapchasti/marka-<?php echo esc_attr($brand_slug); ?>/model-<?php echo esc_attr($model_slug); ?>/zapchast-<?php echo esc_attr($term->slug); ?>/">
+               href="/zapchasti/marka-<?php echo esc_attr($brand_slug); ?>/model-<?php echo esc_attr($model_slug); ?>/zpchst-<?php echo esc_attr($term->slug); ?>/">
 
                 <span class="katalog-card__title">
                     <?php echo esc_html($term->name); ?>
