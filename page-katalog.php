@@ -2,7 +2,6 @@
 
 <main class="site-main katalog-page">
     <div class="container">
-
         <?php
         // Получаем ID страницы для проверки поля show_sidebar
         $page_id = get_page_by_path('katalog')->ID;
@@ -15,11 +14,10 @@
                     <?php get_template_part('template-parts/katalog/sidebar'); ?>
                 </aside>
             <?php endif; ?>
-            <div>
-                <section class="katalog-content">
-                    <?php get_template_part('template-parts/katalog/router'); ?>
-                </section>
-            </div>
+
+            <section class="katalog-content">
+                <?php get_template_part('template-parts/katalog/router'); ?>
+            </section>
         </div>
 
         <?php get_template_part('template-parts/katalog/seo'); ?>
