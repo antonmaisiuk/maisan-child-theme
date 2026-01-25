@@ -94,8 +94,9 @@ class Product_Card {
 //            add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'short_description' ), 58 );
         }
 
-//        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'product_taxonomy' ), 57 );
+        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'product_taxonomy' ), 57 );
         add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'meta_wrapper_close' ), 59 );
+//        add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'product_updated_date' ), 60 );
 
         remove_action( 'woocommerce_after_shop_loop_item_title', 'woocommerce_template_loop_rating', 5 );
 
@@ -804,9 +805,8 @@ class Product_Card {
 
         echo '<div class="meta meta-cat">';
         printf(
-            '<span>Для: </span> <a href="%s">%s</a>',
-            $link,
-            $label
+            '<span>Для: </span> <a>%s</a>',
+            $label,
         );
         echo '</div>';
     }
@@ -858,14 +858,14 @@ class Product_Card {
                         );
                     }
                 } else {
-					$values = $attribute->get_options();
-					if ( ! empty( $values ) ) {
-						printf(
-							'<div class="meta meta-attr">%s: <span>%s</span></div>',
-							esc_html( $name ),
-							esc_html( implode( ', ', $values ) )
-						);
-					}
+                    $values = $attribute->get_options();
+                    if ( ! empty( $values ) ) {
+                        printf(
+                            '<div class="meta meta-attr">%s: <span>%s</span></div>',
+                            esc_html( $name ),
+                            esc_html( implode( ', ', $values ) )
+                        );
+                    }
                 }
             }
         }
