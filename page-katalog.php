@@ -3,8 +3,6 @@
 <main class="site-main katalog-page">
     <div class="container">
 
-        <?php do_action('woocommerce_before_main_content'); ?>
-
         <?php
         // Получаем ID страницы для проверки поля show_sidebar
         $page_id = get_page_by_path('katalog')->ID;

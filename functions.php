@@ -60,7 +60,7 @@ function product_breadcrumbs_from_attributes($links) {
     if ($model) {
         $slug = sanitize_title($model);
         $new_links[] = [
-            'url'  => home_url('/katalog/modeli/' . sanitize_title($marka) . '-' . $slug),
+            'url'  => home_url('/katalog/modeli/' . sanitize_title($marka) . '/' . $slug),
             'text' => $model,
         ];
     }
