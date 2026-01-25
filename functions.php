@@ -226,3 +226,14 @@ function custom_related_query( $product_id, $args, $tax_query ) {
 
     return wp_list_pluck( $query->posts, 'ID' );
 }
+
+/* Ниже - функции для генерации страниц каталога*/
+add_action('init', function () {
+
+    add_rewrite_rule(
+        '^katalog(/.*)?$',
+        'index.php?pagename=katalog',
+        'top'
+    );
+
+});

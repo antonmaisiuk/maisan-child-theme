@@ -41,7 +41,7 @@ if (empty($brands) || is_wp_error($brands)) {
         <a class="katalog-card"
            href="/katalog/modeli/<?php echo esc_attr($brand->slug); ?>/">
 
-<!--            <span class="katalog-card__icon">🚗</span>-->
+            <!--            <span class="katalog-card__icon">🚗</span>-->
 
             <span class="katalog-card_title">
                 <?php echo esc_html($brand->name); ?>
