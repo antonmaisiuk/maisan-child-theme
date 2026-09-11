@@ -1,0 +1,135 @@
+.catalog-view-list ul.products:not(.swiper-wrapper) li.product .meta-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin-bottom: 8px;
+}
+
+/* Стили для отображения артикула и аттрибутов в различных ситуациях */
+ul.products li.product .meta-wrapper {
+	display: flex;
+    flex-direction: column;
+}
+ul.products li.product .meta-wrapper .meta-sku {
+    display: inline !important;
+    margin-top: 9px;
+    font-size: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 20px;
+    color: #7d828a;
+}
+
+@media (max-width: 767px) {
+    .page-header--minimal .page-header__title {
+        font-size: 2.125rem !important;
+    }
+
+    .catalog-view-list ul.products:not(.swiper-wrapper) li.product .product-summary .meta-wrapper,
+    .catalog-view-list ul.products:not(.swiper-wrapper) li.product .product-summary .product-variation-items {
+        display: flex !important;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+	.single-product div.product .woocommerce-tabs .woocommerce-Tabs-panel .shopwell-dropdown__content {
+		display: block !important;
+    }
+}
+
+
+@media (max-width: 991px) {
+    .single-product div.product .product-meta-wrapper .meta-sku {
+        display: block !important;
+    }
+}
+
+.single-product div.product .product-gallery-summary .single_add_to_cart_button {
+    float: none;
+    width: 100%;
+    line-height: 44px;
+
+	color: var(--shopwell-color__heading);
+    background-color: var(--shopwell-color__primary--light);
+    border: 1px solid;
+}
+
+.single-product div.product .product-gallery-summary .single_add_to_cart_button:hover {
+    background-color: whitesmoke;
+}
+
+.single-product div.product .single_contact_button {
+    float: none;
+    width: 100%;
+    line-height: 44px;
+    margin-top: 20px;
+}
+
+/* Стили для аттрибутов в карточке на листинге (повтор стилей для meta-sku)*/
+ul.products li.product .meta-wrapper .meta-attr {
+    display: none;
+}
+.catalog-view-list ul.products:not(.swiper-wrapper) li.product .meta-wrapper .meta-attr {
+    display: inline;
+}
+.catalog-view-list ul.products:not(.swiper-wrapper) li.product .meta-wrapper .meta-attr span {
+    text-transform: uppercase;
+}
+.catalog-view-list ul.products:not(.swiper-wrapper).product-card-layout-4 li.product .product-summary .meta-wrapper .meta-attr {
+    display: none;
+}
+.single-product div.product .product-meta-wrapper .meta.meta-attr span {
+    text-transform: uppercase;
+}
+.single-product div.product .product_meta .meta-attr-tags .meta-attr {
+    font-size: 14px;
+    font-size: 0.875rem;
+    color: #7d828a;
+    font-weight: 500;
+    margin-top: 5px;
+}
+.single-product div.product .product_meta .meta-attr-tags .meta-attr a,
+.single-product div.product .product_meta .meta-attr-tags .meta-attr span {
+    color: #1d2128;
+}
+.single-product div.product.layout-4 .entry-summary .product-meta-wrapper .meta-attr {
+    order: 2;
+}
+.single-product div.product.layout-6 .product-summary-wrapper > div.meta-attr-tags {
+    padding-bottom: 24px;
+}
+.single-product div.product.layout-4 .product-meta-wrapper .meta-attr {
+    display: inline;
+}
+.single-product div.product.layout-5 .product-meta-wrapper .meta-attr {
+    display: inline;
+}
+
+/* Стили для атрибутов деталей товара */
+.single-product div.product .product-meta-wrapper .meta::after {
+    content: none !important;
+}
+.single-product div.product .product-meta-wrapper {
+    flex-direction: column;
+    align-items: flex-start !important;
+}
+
+/* Стили для отображения кнопки вызова фильтра и сортировки */
+.mobile-catalog-toolbar {
+    flex-direction: column !important;
+}
+button.mobile-catalog-toolbar__filter-button,
+.mobile-catalog-toolbar__filter-button {
+    margin-right: 0 !important;
+}
+@media (max-width: 480px) {
+    .mobile-catalog-toolbar > button {
+        width: auto !important;
+        padding: 0 10px !important;
+        min-width: auto !important;
+    }
+    .mobile-catalog-toolbar__sort-button {
+        padding: 0 !important;
+    }
+}
