@@ -970,6 +970,7 @@ class Single_Product {
 //                if ( ! in_array( mb_strtolower( $name ), $allowed_attributes, true ) ) {
 //                    continue;
 //                }
+                if ( $attribute->get_visible() ) {
 
                 if ( $attribute->is_taxonomy() ) {
                     $terms = wc_get_product_terms( $product->get_id(), $attribute->get_name(), array( 'fields' => 'names' ) );
@@ -991,6 +992,7 @@ class Single_Product {
 						);
 					}
                 }
+				}
             }
         }
     }

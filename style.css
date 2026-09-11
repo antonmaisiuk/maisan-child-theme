@@ -5,7 +5,7 @@ Version: 1.0
 */
 
 /* Исправление несовместимости плагина Filter Everything и темы*/
-/* .offscreen-panel {
+.offscreen-panel {
     position: fixed !important;
     top: 0;
     left: 0;
@@ -13,7 +13,7 @@ Version: 1.0
     height: 100%;
     z-index: 1600;
     display: none;
-} */
+}
 
 /*Стили для сетки категорий*/
 .cars-logo-content {
